@@ -3281,7 +3281,7 @@ const App = () => {
     className: "text-[10px] text-white/30 font-mono"
   }, "© ", new Date().getFullYear(), " DIREITOS RESERVADOS À SUBCOMPANHIA"), /*#__PURE__*/React.createElement("span", {
     className: "text-brand font-bold uppercase tracking-widest text-[10px] hidden md:inline"
-  }, "DESENVOLVIDO POR .BRENDON")))));
+  }, "DESENVOLVIDO POR SRGCLEYSSON")))));
   const quickAccessConfig = useMemo(() => {
     return {
       card1: {
