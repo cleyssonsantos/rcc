@@ -1,4 +1,7 @@
-// SÓ EM DEV (npm run dev). Nunca entra no build de produção.
+// SÓ EM DEV (npm run dev) E NA DEMONSTRAÇÃO (npm run build:demo). Nunca entra no build do fórum.
+//
+// Na demonstração: entra sem login (como "Visitante", ou ?as=Nick) e TODOS os envios são
+// interceptados — o parâmetro live=1 é ignorado.
 //
 //   ?as=Nick[&role=Cargo]  finge que você está logado no fórum e autorizado na planilha
 //   &live=1                MP, postagem no fórum e Macro vão de verdade (sem isso, ficam no Dev Outbox)
@@ -7,6 +10,7 @@
 //
 // Worker (planilhas) e Firestore (consulta) sempre usam os dados reais.
 import { GID, MACRO_URL } from '../config';
+import './demo.css';
 
 export interface OutboxItem {
   id: number;
@@ -30,10 +34,11 @@ function record(kind: OutboxItem['kind'], title: string, body: string) {
   console.log(`%c[DEV OUTBOX] ${kind}: ${title}`, 'color:#fbbf24;font-weight:bold', '\n' + body);
 }
 
+export const IS_DEMO = import.meta.env.MODE === 'demo';
 const qs = new URLSearchParams(location.search);
-const nick = qs.get('as');
-const role = qs.get('role') || 'Comandante (DEV)';
-const live = qs.get('live') === '1';
+const nick = qs.get('as') || (IS_DEMO ? 'Visitante' : null);
+const role = qs.get('role') || (IS_DEMO ? 'Demonstração' : 'Comandante (DEV)');
+const live = !IS_DEMO && qs.get('live') === '1';
 const failFor = new Set((qs.get('fail') || '').split(',').map((n) => n.trim().toLowerCase()).filter(Boolean));
 if (qs.get('fast') === '1') (globalThis as { __CFO_ANTISPAM__?: number }).__CFO_ANTISPAM__ = 1;
 

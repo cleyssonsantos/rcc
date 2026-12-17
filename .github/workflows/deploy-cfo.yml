@@ -1,5 +1,6 @@
 # Publica a Central de Aplicação do CFO no GitHub Pages:
-#   https://cleyssonsantos.github.io/rcc/cfo/cfo-app.js  (+ cfo-app.css e assets/)
+#   https://cleyssonsantos.github.io/rcc/cfo/cfo-app.js  (+ cfo-app.css e assets/)  ← usado pelo fórum
+#   https://cleyssonsantos.github.io/rcc/cfo/demo/       ← demonstração sem login
 # O HTML colado no Forumeiros (cfo/forum/central-aplicacao.html) aponta para esses arquivos.
 name: Deploy CFO (GitHub Pages)
 
@@ -39,6 +40,9 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Demonstração (sem login, envios interceptados) em /rcc/cfo/demo/.
+      # Para tirar a demo do ar: apagar esta linha e a do "cp ... dist-demo" abaixo.
+      - run: npm run build:demo
 
       # O site inteiro do Pages; cada projeto fica numa subpasta (hoje só /cfo).
       - name: Montar site
@@ -47,6 +51,7 @@ jobs:
           mkdir -p _site/cfo
           cp -r cfo/dist/. _site/cfo/
           rm -f _site/cfo/index.html
+          mkdir -p _site/cfo/demo && cp -r cfo/dist-demo/. _site/cfo/demo/
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v6

@@ -1,0 +1,8 @@
+/* Versão de demonstração: o texto dos roteiros já vem embaralhado e ainda fica
+   desfocado. Carregado pelo devShim, então só existe no dev e na demo. */
+.demo-mask [data-rich],
+.demo-mask pre,
+.demo-blur {
+  filter: blur(5px);
+  user-select: none;
+}

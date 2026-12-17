@@ -115,7 +115,10 @@ const fetchInitBlocks = (force = false) =>
 /** Roteiro da aula com os "Procedimentos Iniciais" no topo. */
 export async function fetchLessonBlocks(gid: string, { force = false } = {}): Promise<Block[]> {
   const [rows, init] = await Promise.all([fetchSheet(gid), fetchInitBlocks(force)]);
-  return [...init, ...parseRowsToBlocks(rowsToContentRows(rows), 'r')];
+  const blocks = [...init, ...parseRowsToBlocks(rowsToContentRows(rows), 'r')];
+  // Demonstração: roteiros são sigilosos, o texto chega embaralhado (some do build do fórum).
+  if (import.meta.env.MODE === 'demo') return (await import('../lib/demoMask')).maskBlocks(blocks);
+  return blocks;
 }
 
 export const fetchManualBlocks = async () => parseRowsToBlocks(rowsToContentRows(await fetchSheet(GID.manual)), 'm');

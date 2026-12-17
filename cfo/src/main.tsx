@@ -8,8 +8,9 @@ import '@fontsource/merriweather/latin-700-italic.css';
 import './styles/index.css';
 import App from './App';
 
-// Em desenvolvimento: login fake (?as=Nick) e interceptação de MP/postagem/planilha.
-if (import.meta.env.DEV) await import('./dev/devShim');
+// Em desenvolvimento e na demonstração: login fake e interceptação de MP/postagem/planilha.
+// (comparações literais: no build do fórum viram `false` e o shim nem entra no bundle)
+if (import.meta.env.DEV || import.meta.env.MODE === 'demo') await import('./dev/devShim');
 
 // Se uma tela da versão anterior sumiu do servidor depois de um deploy, recarrega uma vez.
 window.addEventListener('vite:preloadError', (event) => {

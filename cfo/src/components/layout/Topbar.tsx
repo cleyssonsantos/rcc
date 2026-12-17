@@ -45,7 +45,15 @@ export function Topbar({ user, page, theme, onToggleTheme, onOpenMenu, onSearchS
         <Menu className="size-5" />
       </button>
       <div className="min-w-0 flex-1">
-        <p className="truncate font-display text-base font-semibold tracking-wide text-ink uppercase md:text-lg">{page.label}</p>
+        <div className="flex items-center gap-2">
+          <p className="truncate font-display text-base font-semibold tracking-wide text-ink uppercase md:text-lg">{page.label}</p>
+          {/* só no build de demonstração (no build do fórum a condição vira false e some) */}
+          {import.meta.env.MODE === 'demo' && (
+            <span className="shrink-0 rounded-md bg-gold-400 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-olive-950 uppercase" title="Versão de demonstração: os envios não saem de verdade">
+              Demonstração
+            </span>
+          )}
+        </div>
         <p className="hidden truncate text-xs text-ink-3 sm:block">{page.description}</p>
       </div>
 

@@ -81,6 +81,27 @@ cabeçalho/rodapé do fórum**, para a central ocupar a tela inteira.
 Para conferir se a publicação está no ar:
 `https://cleyssonsantos.github.io/rcc/cfo/cfo-app.js` deve abrir (código minificado).
 
+### Versão de demonstração (sem login)
+`https://cleyssonsantos.github.io/rcc/cfo/demo/` abre a central fora do fórum,
+sem login, para quem quiser conhecer o sistema. Ela é gerada pelo mesmo deploy
+(`npm run build:demo`, pasta `dist-demo/`) e **não altera** o `cfo-app.js` que o
+fórum usa.
+
+- Entra como "Visitante". `?as=Nick` mostra as estatísticas de um nick.
+- Mostra o selo "Demonstração" no topo.
+- **Nada é enviado.** Planilha, MPs e postagens no fórum vão para o painel
+  "Prévia de envios", na borda direita, que mostra exatamente o que seria enviado.
+- **Roteiros das aulas ocultos:** o texto de cada linha (inclusive Procedimentos
+  Iniciais e MPs) chega na tela trocado por letras aleatórias e ainda aparece
+  desfocado (`src/lib/demoMask.ts`). Não é só um blur, então "inspecionar
+  elemento" não revela nada. Só os títulos das ramificações ("Método via Slide",
+  "Aprovação"…) ficam como estão, porque a verificação de pulo de linha depende deles.
+- O histórico, o ranking, o Manual e a Consulta continuam **reais** (lidos ao vivo
+  das planilhas e do Firebase). Quem tiver o link vê esse conteúdo.
+
+**Como tirar a demo do ar:** no `.github/workflows/deploy-cfo.yml`, apague a
+linha `npm run build:demo` e a linha do `cp ... dist-demo`, e faça push.
+
 ---
 
 ## 3. Como funciona o login (validação no Forumeiros)

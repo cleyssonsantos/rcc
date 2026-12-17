@@ -157,3 +157,48 @@ describe('sequência e pulo de linha', () => {
     expect([...computeSkipped(seq, new Set(['a', 'c']))]).toEqual(['b']);
   });
 });
+
+describe('demonstração: roteiro embaralhado', async () => {
+  const { maskText, maskBlocks } = await import('./demoMask');
+
+  it('troca letras e números, mantém tamanho, pontuação, formatação e {USERNAME}', () => {
+    const src = '[b]Olá, {USERNAME}![/b] Aula nº 3 começa às 18h.[br][color=#c00]Atenção[/color]';
+    const out = maskText(src);
+    expect(out).toHaveLength(src.length);
+    expect(out).toMatch(/^\[b\][A-Z][a-z][a-z], \{USERNAME\}!\[\/b\] [A-Z][a-z]{3} [a-z]{2} \d [a-z]{6} [a-z]{2}s? ?/);
+    expect(out).toContain('[br][color=#c00]');
+    expect(out).not.toMatch(/Aula|começa|Atenção/);
+  });
+
+  it('não deixa passar links nem texto em atributos', () => {
+    const out = maskText('[url=https://docs.google.com/x]slide[/url] <a href="https://x.com" title="Segredo">ok</a> [spoiler=Resposta]y[/spoiler]');
+    expect(out).toContain('[url=#]');
+    expect(out).toContain('<a href="#">');
+    expect(out).not.toMatch(/google|x\.com|Segredo|Resposta|slide/);
+  });
+
+  it('mantém os títulos de ramificação, então a verificação de pulo de linha continua igual', () => {
+    const rows = rowsToContentRows([
+      ['line', 'Bom dia'],
+      ['s1', 'Método via Slide'],
+      ['line', 'Abra o slide'],
+      ['s2'],
+      ['s1', 'Método Clássico'],
+      ['line', 'Explique'],
+      ['s2'],
+      ['s1', 'Curiosidades'],
+      ['line', 'Extra'],
+      ['s2'],
+    ]);
+    const blocks = parseRowsToBlocks(rows);
+    const masked = maskBlocks(blocks);
+    expect(masked.map((b) => b.id)).toEqual(blocks.map((b) => b.id));
+    expect(masked[1].content).toBe('Método via Slide');
+    expect(masked[2].content).toBe('Método Clássico');
+    expect(masked[3].content).not.toBe('Curiosidades');
+    expect(masked[1].children![0].content).not.toBe('Abra o slide');
+    const real = analyzeBranches(blocks, LESSON_BRANCHES.admin);
+    const demo = analyzeBranches(masked, LESSON_BRANCHES.admin);
+    expect([...demo.branchByGroup]).toEqual([...real.branchByGroup]);
+  });
+});

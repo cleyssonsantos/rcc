@@ -10,7 +10,7 @@ import { Spinner } from './components/ui/primitives';
 import { ReportDraftProvider } from './features/report/draft';
 import { prefetchAllViews, prefetchView, VIEWS } from './views';
 
-const DevOutbox = import.meta.env.DEV ? lazy(() => import('./dev/DevOutbox')) : null;
+const DevOutbox = import.meta.env.DEV || import.meta.env.MODE === 'demo' ? lazy(() => import('./dev/DevOutbox')) : null;
 
 export default function App() {
   const { user, ready, status } = useAuth();

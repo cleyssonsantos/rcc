@@ -1,4 +1,9 @@
 node_modules/
 dist/
+dist-demo/
 *.log
 .DS_Store
+
+# backups têm conteúdo sigiloso: nunca no repositório (o script já grava fora dele)
+cfo-backup/
+*.ndjson

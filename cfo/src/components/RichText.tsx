@@ -5,7 +5,7 @@ import { tokenizeRich } from '../lib/bbcode';
 export const RichText = memo(function RichText({ text, className }: { text: string | undefined; className?: string }) {
   if (!text) return null;
   return (
-    <span className={className}>
+    <span className={className} data-rich>
       {tokenizeRich(text).map((t, i) => {
         if (t.kind === 'br') return <br key={i} />;
         if (t.href) {

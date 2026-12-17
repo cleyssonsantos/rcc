@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, CircleCheck, FileSignature, ListTree, RefreshCw, TriangleAlert, X } from 'lucide-react';
+import { ArrowLeft, CircleCheck, EyeOff, FileSignature, ListTree, RefreshCw, TriangleAlert, X } from 'lucide-react';
 import { LOGO_URL, type LessonDef } from '../../config';
 import type { ViewProps } from '../../views';
 import { useCachedQuery } from '../../services/cache';
@@ -12,6 +12,9 @@ import { useReportDraft } from '../report/draft';
 import { collectTitles, ContentRenderer, type RendererState } from './ContentRenderer';
 import type { Zoom } from './zoom';
 import { ZoomControl } from './ZoomControl';
+
+/** Versão de demonstração: roteiro embaralhado e desfocado (conteúdo sigiloso). */
+const DEMO = import.meta.env.MODE === 'demo';
 
 export function LessonPlayer({ lesson, user, navigate }: { lesson: LessonDef } & ViewProps) {
   const [startedAt] = useState(() => new Date());
@@ -119,7 +122,16 @@ export function LessonPlayer({ lesson, user, navigate }: { lesson: LessonDef } &
               }
             />
           ) : (
-            <div className="relative z-10 mx-auto max-w-4xl">
+            <div className={cn('relative z-10 mx-auto max-w-4xl', DEMO && 'demo-mask')}>
+              {DEMO && (
+                <div className="mb-6 flex items-start gap-3 rounded-2xl border border-gold-400/50 bg-gold-400/10 px-4 py-3">
+                  <EyeOff className="mt-0.5 size-5 shrink-0 text-gold-600 dark:text-gold-300" />
+                  <p className="text-sm text-ink-2">
+                    <strong className="text-ink">Demonstração:</strong> o texto do roteiro é sigiloso e fica oculto. O resto funciona como na central de verdade: clicar
+                    copia a linha, a barra mostra o progresso, pular linhas dispara o aviso e as ramificações e MPs funcionam.
+                  </p>
+                </div>
+              )}
               <ContentRenderer blocks={blocks} username={user.nickname} zoom={zoom} lessonId={lesson.id} onSkipWarning={triggerWarning} onStateChange={setState} />
               {state.total > 0 && (
                 <div className="mt-12 flex flex-col items-center gap-3 rounded-3xl border border-line bg-card p-6 text-center shadow-card">
@@ -148,7 +160,7 @@ export function LessonPlayer({ lesson, user, navigate }: { lesson: LessonDef } &
                     <li key={t.id}>
                       <button onClick={() => jumpTo(t.id)} className={cn('flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-medium transition hover:bg-sunken', done ? 'text-ink-3' : 'text-ink-2')}>
                         <span className={cn('size-1.5 shrink-0 rounded-full', done ? 'bg-gold-400' : 'bg-line-strong')} />
-                        <span className="truncate">{t.text}</span>
+                        <span className={cn('truncate', DEMO && 'demo-blur')}>{t.text}</span>
                       </button>
                     </li>
                   );
