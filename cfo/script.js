@@ -1387,11 +1387,97 @@ const Spoiler = ({
     className: "p-4 md:p-5 pt-2"
   }, childrenNodes))));
 };
+// --- RAMIFICACOES DE AULA ---
+// Corrige o falso "pulo de linha" em blocos que sao mutuamente exclusivos
+// (ex.: metodo via slide x classico, aprovacao x reprovacao) ou opcionais
+// (ex.: caso tenha mais de um aluno). Os blocos continuam visiveis; apenas
+// as linhas do caminho ESCOLHIDO entram na verificacao de sequencia.
+const normalizeBranchHeader = str => (str || '')
+  .replace(/<[^>]*>/g, '')
+  .replace(/[\[\]]/g, '')
+  .normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .toLowerCase().replace(/\s+/g, ' ').trim();
+const BRANCH_METODO = {
+  id: 'metodo',
+  type: 'exclusive',
+  label: 'Como o aluno vai receber a aula?',
+  options: [{
+    key: 'slide',
+    label: 'Via Slide',
+    match: 'metodo via slide'
+  }, {
+    key: 'classico',
+    label: 'Classico',
+    match: 'metodo classico'
+  }]
+};
+const BRANCH_ALUNOS = {
+  id: 'alunos',
+  type: 'optional',
+  label: 'Ha mais de um aluno?',
+  options: [{
+    key: 'sim',
+    label: 'Mais de um aluno',
+    match: 'caso tenha mais de 01 aluno'
+  }]
+};
+const BRANCH_VEREDITO = {
+  id: 'veredito',
+  type: 'exclusive',
+  label: 'Qual o veredito do teste?',
+  options: [{
+    key: 'aprovado',
+    label: 'Aprovado',
+    match: 'aprovacao'
+  }, {
+    key: 'reprovado',
+    label: 'Reprovado',
+    match: 'reprovacao'
+  }]
+};
+const LESSON_BRANCHES = {
+  admin: [BRANCH_METODO, BRANCH_ALUNOS, BRANCH_VEREDITO],
+  mil_sci: [BRANCH_METODO, BRANCH_ALUNOS, BRANCH_VEREDITO],
+  mil_career: [BRANCH_METODO, BRANCH_ALUNOS, BRANCH_VEREDITO],
+  practice: [BRANCH_VEREDITO]
+};
+const BranchSelector = ({
+  set,
+  selected,
+  onSelect
+}) => {
+  const isOptional = set.type === 'optional';
+  const buttons = isOptional ? [{
+    label: 'Sim',
+    val: set.options[0].key
+  }, {
+    label: 'Nao',
+    val: 'nao'
+  }] : set.options.map(o => ({
+    label: o.label,
+    val: o.key
+  }));
+  return /*#__PURE__*/React.createElement("div", {
+    className: "my-4 flex flex-col sm:flex-row sm:items-center gap-3 px-4 py-3 bg-amber-50 dark:bg-amber-900/10 border border-amber-300/60 dark:border-amber-700/30 border-l-4 border-l-amber-400 rounded-sm"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-bold uppercase tracking-widest text-amber-800 dark:text-amber-300 font-condensed"
+  }, set.label), /*#__PURE__*/React.createElement("div", {
+    className: "flex gap-2 flex-wrap"
+  }, buttons.map(b => {
+    const active = selected === b.val;
+    return /*#__PURE__*/React.createElement("button", {
+      key: b.val,
+      onClick: () => onSelect(set, b.val),
+      className: `px-4 py-1.5 text-xs font-bold uppercase tracking-wider font-condensed rounded-sm border transition-all ${active ? 'bg-brand text-white border-brand shadow-sm' : 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-white/10 hover:border-brand hover:text-brand'}`
+    }, b.label);
+  })));
+};
 const ContentRenderer = ({
   blocks,
   onSkipWarning,
   currentUser,
-  textZoom = 0
+  textZoom = 0,
+  lessonId
 }) => {
   const processedBlocks = useMemo(() => {
     const groupNodes = nodes => {
@@ -1441,26 +1527,107 @@ const ContentRenderer = ({
     };
     return groupNodes(blocks);
   }, [blocks]);
-  const processBlocks = blocks => {
-    const nodeMap = new Map();
-    const sequence = [];
-    const traverse = nodes => {
-      nodes.forEach(node => {
-        nodeMap.set(node.id, node);
-        if (node.type === 'leaf' && ['line', 'title', 'p'].includes(node.tag || '')) sequence.push(node.id);
-        if (node.children) traverse(node.children);
-      });
-    };
-    traverse(blocks);
+  const branchConfig = LESSON_BRANCHES[lessonId] || null;
+  // Mapeia os grupos (s1/s3) que sao pontos de ramificacao, casando o titulo
+  // do grupo com a config da aula. anchorMap guarda onde desenhar os botoes.
+  const {
+    branchByGroup,
+    anchorMap
+  } = useMemo(() => {
+    const byGroup = new Map();
+    const anchor = new Map();
+    if (branchConfig) {
+      const lookup = new Map();
+      branchConfig.forEach(s => s.options.forEach((o, oi) => lookup.set(o.match, {
+        setId: s.id,
+        optionKey: o.key,
+        order: oi
+      })));
+      const setMap = new Map();
+      const walk = nodes => {
+        if (!nodes) return;
+        nodes.forEach(n => {
+          if (n.type === 'group' && (n.tag === 's1' || n.tag === 's3')) {
+            const hit = lookup.get(normalizeBranchHeader(n.content));
+            if (hit) {
+              byGroup.set(n.id, {
+                setId: hit.setId,
+                optionKey: hit.optionKey
+              });
+              if (!setMap.has(hit.setId)) {
+                const cfg = branchConfig.find(s => s.id === hit.setId);
+                const entry = {
+                  id: cfg.id,
+                  type: cfg.type,
+                  label: cfg.label,
+                  options: [],
+                  anchorGroupId: n.id
+                };
+                setMap.set(hit.setId, entry);
+                anchor.set(n.id, entry);
+              }
+              const cfg = branchConfig.find(s => s.id === hit.setId);
+              const cfgOpt = cfg.options.find(o => o.key === hit.optionKey);
+              setMap.get(hit.setId).options.push({
+                key: hit.optionKey,
+                label: cfgOpt.label,
+                order: hit.order
+              });
+            }
+          }
+          if (n.children) walk(n.children);
+        });
+      };
+      walk(blocks);
+      anchor.forEach(set => set.options.sort((a, b) => a.order - b.order));
+    }
     return {
-      nodeMap,
-      sequence
+      branchByGroup: byGroup,
+      anchorMap: anchor
     };
-  };
+  }, [blocks, lessonId]);
+  const [branchSel, setBranchSel] = useState({});
+  useEffect(() => {
+    setBranchSel({});
+  }, [blocks]);
+  const isGroupActive = useCallback(groupId => {
+    const info = branchByGroup.get(groupId);
+    if (!info) return true;
+    return branchSel[info.setId] === info.optionKey;
+  }, [branchByGroup, branchSel]);
+  const handleBranchSelect = useCallback((set, val) => {
+    setBranchSel(prev => {
+      const next = {
+        ...prev
+      };
+      next[set.id] = prev[set.id] === val ? undefined : val;
+      return next;
+    });
+  }, []);
+  // sequence so inclui as folhas que estao num caminho ATIVO (fora de
+  // ramificacao, ou dentro do caminho escolhido). As linhas do caminho nao
+  // escolhido ficam de fora, entao nao disparam "pulo de linha".
   const {
     nodeMap,
     sequence
-  } = useMemo(() => processBlocks(blocks), [blocks]);
+  } = useMemo(() => {
+    const map = new Map();
+    const seq = [];
+    const traverse = (nodes, active) => {
+      nodes.forEach(node => {
+        map.set(node.id, node);
+        let childActive = active;
+        if (branchByGroup.has(node.id)) childActive = active && isGroupActive(node.id);
+        if (active && node.type === 'leaf' && ['line', 'title', 'p'].includes(node.tag || '')) seq.push(node.id);
+        if (node.children) traverse(node.children, childActive);
+      });
+    };
+    traverse(blocks, true);
+    return {
+      nodeMap: map,
+      sequence: seq
+    };
+  }, [blocks, branchByGroup, isGroupActive]);
   const [clickedIds, setClickedIds] = useState(new Set());
   const skippedIds = useMemo(() => {
     if (clickedIds.size === 0) return new Set();
@@ -1718,11 +1885,28 @@ const ContentRenderer = ({
         }))));
       case 's1':
       case 's3':
-        return /*#__PURE__*/React.createElement(Spoiler, {
-          key: block.id,
-          block: block,
-          childrenNodes: block.children?.map(child => renderBlock(child))
-        });
+        {
+          const spoiler = /*#__PURE__*/React.createElement(Spoiler, {
+            key: block.id,
+            block: block,
+            childrenNodes: block.children?.map(child => renderBlock(child))
+          });
+          const branchInfo = branchByGroup.get(block.id);
+          const anchorSet = anchorMap.get(block.id);
+          if (!branchInfo && !anchorSet) return spoiler;
+          const activeNow = branchInfo ? isGroupActive(block.id) : true;
+          const groupEl = /*#__PURE__*/React.createElement("div", {
+            className: branchInfo && !activeNow ? "opacity-40 transition-opacity duration-300" : "transition-opacity duration-300"
+          }, spoiler);
+          return /*#__PURE__*/React.createElement(React.Fragment, {
+            key: 'branch-' + block.id
+          }, anchorSet ? /*#__PURE__*/React.createElement(BranchSelector, {
+            key: 'sel-' + anchorSet.id,
+            set: anchorSet,
+            selected: branchSel[anchorSet.id],
+            onSelect: handleBranchSelect
+          }) : null, groupEl);
+        }
       default:
         return null;
     }
@@ -3520,7 +3704,8 @@ const App = () => {
     blocks: classContent,
     onSkipWarning: triggerWarning,
     currentUser: currentUser,
-    textZoom: textZoom
+    textZoom: textZoom,
+    lessonId: selectedClass?.id
   }))))), currentView === 'reports' && /*#__PURE__*/React.createElement("div", {
     id: "report"
   }, /*#__PURE__*/React.createElement(ClassFeedbackForm, {
