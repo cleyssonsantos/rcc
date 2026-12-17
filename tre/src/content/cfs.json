@@ -1,0 +1,708 @@
+[
+  {
+    "tipo": "instrucoes",
+    "texto": "\n          <li>Antes de iniciar, verifique no <a href=\"https://system.policercc.com.br/home\" class=\"bot-link\" target=\"_blank\">RCCSystem</a> se o sargento é ativo;</li>\n          <li>Não é permitido pular qualquer parte do script, bem como enviar ao aluno as respostas do teste teórico;</li>\n          <li>Caso o(a) aluno(a) caia durante o curso, selecione o resultado <strong>“Caiu”</strong> e informe o link de comprovação na etapa <strong>Resultados</strong> desta Central TRE.1. Para aplicações em que todos os alunos caíram, a duração mínima é de <strong>4 (quatro) minutos</strong>. Em caso de reprovação, selecione <strong>“Reprovado”</strong>. Conclua o registro na etapa <strong>Finalização</strong>; alunos que caíram ou foram reprovados não devem ser registrados no System;</li>\n          <li>Visando a melhor aplicação e prevenção de ilicitudes, é obrigatória a leitura do <a href=\"https://www.policiarcc.com/t39256-tre-regimento-interno\" class=\"bot-link\" target=\"_blank\" rel=\"noopener noreferrer\">Regimento Interno</a> e do <a href=\"https://www.policiarcc.com/t39282-tre-codigo-penal-interno\" class=\"bot-link\" target=\"_blank\" rel=\"noopener noreferrer\">Código Penal Interno</a>;</li>\n          <li>Caso observe algum erro que precisa ser corrigido no script, <a href=\"https://www.policiarcc.com/t39288-tre-correcoes-de-documentos-scripts\" class=\"bot-link\" target=\"_blank\">clique aqui</a>;</li>\n          <li>Este curso deve ser <span style=\"color: #b7361f; font-weight: bold;\">ministrado, obrigatoriamente, em uma das salas de treino</span> da companhia. É proibida a aplicação deste curso em outros locais, incluindo os cubículos do Batalhão Auxiliar.</li>\n        "
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "titulo",
+    "texto": "INTRODUÇÃO"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Saudações, sargento! Parabéns pelo seu avanço hierárquico."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Agora, iremos dar início ao Curso de Formação de Sargentos!"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Efetue anotações sobre tudo o que for informado, caso possua alguma dúvida"
+  },
+  {
+    "tipo": "texto",
+    "texto": "durante o ensinamento, acene e aguarde."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Caso eu caia do jogo, me aguarde por 05 minutos. Se eu não voltar, retorne ao batalhão."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Há dois métodos de ensino: clássico (enviado aqui) ou via slide (mais prático)."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Qual sua preferência, sargento?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ Aguarde pela confirmação."
+  },
+  {
+    "tipo": "spoiler",
+    "texto": "MÉTODO VIA SLIDE: <span class=\"seta\"><i class=\"fas fa-bolt\"></i></span>",
+    "conteudo": [
+      {
+        "tipo": "texto",
+        "texto": "Para acessar o conteúdo da aula, siga os seguintes passos:"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Acesse seu navegador e pesquise por \"Polícia RCC\", acessando o primeiro resultado."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Após isso, clique em \"acessar cursos\", \"TRE\" e, posteriormente, em \"Slides CFS\"."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Lembre-se que estarei aqui para te auxiliar. Retorne para a tela do Habbo a cada"
+      },
+      {
+        "tipo": "texto",
+        "texto": "quatro minutos para se certificar que não ficou ausente e avise-me assim que finalizar a leitura."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "➜ Caso seja necessário uma explicação adicional, jamais utilize a palavra ‘link’."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "➜ Aguarde o tempo necessário para que o policial leia todo o conteúdo."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Alguma dúvida durante a leitura, sargento?"
+      },
+      {
+        "tipo": "descricao",
+        "texto": "➜ Aguarde pela confirmação."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "➜ Em caso de dúvidas, explique de outro modo."
+      }
+    ]
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ Repasse o conteúdo em spoiler abaixo caso o aluno não queira o método via slide."
+  },
+  {
+    "tipo": "spoiler",
+    "texto": "MÉTODO CLÁSSICO: <span class=\"seta\"><i class=\"fas fa-bolt\"></i></span>",
+    "conteudo": [
+      {
+        "tipo": "texto",
+        "texto": "Como você aprendeu no CFC, o batalhão tem 7 funções para"
+      },
+      {
+        "tipo": "texto",
+        "texto": "constante organização e funcionamento."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Funções: Oficial da Guarda, Cabo da Guarda, Auxiliar do Cabo da Guarda, Auxiliar Operacional,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Operadores, Sentinela e Recepcionista."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "titulo",
+        "texto": "1. AUXILIAR OPERACIONAL (AO):"
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "O auxiliar operacional é responsável pela Sala de Controle e o preenchimento de suas vagas,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "sendo também o encarregado de substituir um operador em caso de necessidade e"
+      },
+      {
+        "tipo": "texto",
+        "texto": "tendo a função de auxiliar e supervisionar a conferência das passagens de policiais e recrutas."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Deve ser par ou superior dos operadores, mantê-los sempre ativos e prevenir possíveis erros,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "sendo que quaisquer falhas cometidas na sala de controle são de sua responsabilidade."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "titulo",
+        "texto": "2. OFICIAL DA GUARDA (OG):"
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "O oficial da guarda é responsável por manter a organização do batalhão e anunciar o comando sentido"
+      },
+      {
+        "tipo": "texto",
+        "texto": "na entrada do superior (maior equivalência presente) ou medalhista presente na base."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Por exemplo: Se entrar um marechal e tiver outro marechal em base, aquele que acabou de entrar"
+      },
+      {
+        "tipo": "texto",
+        "texto": "receberá o sentido por ser a maior patente em base. Portanto, se um VIP entrar, ele também receberá"
+      },
+      {
+        "tipo": "texto",
+        "texto": "o sentido por ser equivalente a marechal. Porém, se um vice-presidente estiver presente,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "o VIP não receberá o comando por ser inferior ao vice-presidente na hierarquia do Corpo Executivo,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "mesmo ambos tendo a mesma equivalência."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Quando o comando `sentido` for direcionado a um comandante supremo, o comando"
+      },
+      {
+        "tipo": "texto",
+        "texto": "`continência` deverá ser aplicado em seguida."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Nota¹: Nesta função, deve-se utilizar o balão de fala amarelo."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Nota²: Para ocupar a função, você deve ser sargento/secretário com CFS/APA e portar direitos,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "ou aspirante/analista com CFO e ser auxiliado por um portador de direitos."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Nota³: O oficial da guarda não deve ser inferior ao cabo da guarda, salvo casos em que"
+      },
+      {
+        "tipo": "texto",
+        "texto": "um sargento/secretário seja o único portador de direitos e não tenha pares aptos,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "ou um subtenente+/assistente+ seja o único portador e não tenha pares ou inferiores aptos."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Observação: O Oficial da Guarda não pode dar ordens aos seus pares ou superiores,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Entretanto, seus pedidos não devem ser negados sem que haja uma justificativa plausível."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Caso isso ocorra, o OG deverá registrar e reportar a situação para um policial"
+      },
+      {
+        "tipo": "texto",
+        "texto": "que seja superior ao militar que se negou a realizar determinada solicitação."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "titulo",
+        "texto": "3. CABO DA GUARDA (CG):"
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "O cabo da guarda é responsável por organizar, treinar, controlar o fluxo de entrada/saída e"
+      },
+      {
+        "tipo": "texto",
+        "texto": "supervisionar a recepção, além de executar o comando sentido quando esse for aplicado"
+      },
+      {
+        "tipo": "texto",
+        "texto": "ao batalhão pelo oficial da guarda."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Também deve manter seus policiais atentos e os auxiliar, a fim de prevenir possíveis erros"
+      },
+      {
+        "tipo": "texto",
+        "texto": "e entradas indevidas (civis com requisitos incorretos, fakes, invasores, etc)."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Caso aviste o recepcionista liberando um civil indevido, é seu dever intervir, portanto,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "deverá alertar o policial imediatamente e barrar a passagem, também utilizando os comandos"
+      },
+      {
+        "tipo": "texto",
+        "texto": "`pk1, pk2, pk3` e assim por diante, quando necessário na recepção, de"
+      },
+      {
+        "tipo": "texto",
+        "texto": "acordo com a ordem das cabines de alistamento, caso algum recruta"
+      },
+      {
+        "tipo": "texto",
+        "texto": "esteja se comportando mal ou algo do gênero. Caso note um civil com dificuldade"
+      },
+      {
+        "tipo": "texto",
+        "texto": "de se juntar ao emblema de nossa instituição, basta utilizar os comandos `rcc1, rcc2, rcc3`,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "para que o brasão da instituição se posicione atrás dele."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Nota: Nesta função, deve-se utilizar o balão de fala vermelho."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Observação: Nas funções de Oficial da Guarda, Cabo da Guarda e Auxiliar"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Operacional, é vetado que o policial coloque seus pares ou superiores para"
+      },
+      {
+        "tipo": "texto",
+        "texto": "cumprir outros comandos além do `Sentido` e `À vontade`."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "titulo",
+        "texto": "4. AUXILIAR DO CABO DA GUARDA (ACG):"
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "O Auxiliar do Cabo da Guarda tem como função retirar das dúvidas dos"
+      },
+      {
+        "tipo": "texto",
+        "texto": "recepcionistas, permitir ausência e/ou retirada da recepção, também deve auxiliá-"
+      },
+      {
+        "tipo": "texto",
+        "texto": "los enquanto estão assumindo seus superiores na recepção, utilizando os comandos"
+      },
+      {
+        "tipo": "texto",
+        "texto": "`visu01, visu02, visu03` e assim por diante, quando necessário na recepção, de"
+      },
+      {
+        "tipo": "texto",
+        "texto": "acordo com a ordem das cabines de alistamento, caso algum recruta"
+      },
+      {
+        "tipo": "texto",
+        "texto": "com dificuldades para colocar o fardamento correto. Caso note um civil com dificuldade"
+      },
+      {
+        "tipo": "texto",
+        "texto": "de se juntar ao emblema de nossa instituição, basta utilizar os comandos `rcc1, rcc2, rcc3`,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "para que o brasão da instituição se posicione atrás dele."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Observação¹: O balão de fala do ACG também é vermelho, assim como o do"
+      },
+      {
+        "tipo": "texto",
+        "texto": "CG e o militar ocupante deste posto deve ser subalterno ou par do CG em"
+      },
+      {
+        "tipo": "texto",
+        "texto": "comando, sendo prioridade do CG o posto de comando da recepção na"
+      },
+      {
+        "tipo": "texto",
+        "texto": "ausência de militares aptos."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "5. RIGIDEZ E PULSO FIRME:"
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Ao desempenhar estas funções, você deve ter duas principais características: rigidez e pulso firme."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Você apresenta rigidez quando demonstra seriedade ao exigir o melhor de seus subordinados,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "cobrando que eles sigam todas as regras e corrigindo os erros que cometem."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "O pulso firme é apresentado quando você demonstra segurança em suas palavras e ações."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Você não deve ser rude ou desrespeitoso, apenas busque ser claro e atencioso ao fazer"
+      },
+      {
+        "tipo": "texto",
+        "texto": "explicações, além de tomar decisões de forma sensata, ou seja, pensando e agindo com cautela."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Alguma dúvida sobre o conteúdo passado, sargento?"
+      },
+      {
+        "tipo": "descricao",
+        "texto": "➜ Aguarde pela confirmação."
+      }
+    ]
+  },
+  {
+    "tipo": "titulo",
+    "texto": "TESTE TEÓRICO"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Agora você deverá responder algumas perguntas para ser avaliado."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Caso erre 2 (duas) questões, será reprovado. Entendido, sargento?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ Aguarde pela confirmação."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ Caso tenha mais de 1 (um) sargento."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Utilize o sussurro para enviar a resposta."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Se enviado fora do sussurro, será contabilizado um erro."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "1. O que significa `OG` e qual sua função?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "R: Oficial da Guarda. O oficial da guarda é responsável por manter todo o batalhão em ordem e anunciar o comando sentido."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "2. Após a entrada de um comandante supremo, o que o Oficial da Guarda deve realizar ao Batalhão?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "R: Deve-se prestar o comando sentido e logo após prestar o comando continência em prol do comandante supremo."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "3. O que significa `CG` e qual sua função?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "R: Cabo da Guarda. A função de cabo da guarda é diretamente responsável pelo auxílio, organização e supervisão da recepção, além de executar o comando sentido quando este for aplicado ao batalhão pelo oficial da guarda."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "4. O que significa `ACG` e qual sua função?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "R: Auxiliar do Cabo da Guarda. A função de Auxiliar o Cabo da Guarda se dá em relação ao funcionamento da recepção, utilizar o comando \"visu01, visu02, visu03\" e assim por diante caso haja algum recruta com dificuldades para colocar o fardamento correto e auxiliar os subalternos enquanto estão assumindo seus superiores na recepção."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "5. O que significa `AO` e qual sua função?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "R: Auxiliar Operacional. A função de auxiliar operacional é ser totalmente responsável pela sala de controle. Mantendo os operadores atentos, corrigindo erros e controlando a entrada/saída."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "titulo",
+    "texto": "TESTE PRÁTICO"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Agora iremos realizar uma simulação a fim de aplicar e testar seus"
+  },
+  {
+    "tipo": "texto",
+    "texto": "conhecimentos no posto de Cabo da Guarda. Podemos iniciar?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ Aguarde pela confirmação."
+  },
+  {
+    "tipo": "spoiler",
+    "texto": "Simulação 01: <span class=\"seta\"><i class=\"fas fa-bolt\"></i></span>",
+    "conteudo": [
+      {
+        "tipo": "descricao",
+        "texto": "➜ Coloque o sargento como cabo da guarda e faça a simulação do sentido para o batalhão."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Forma correta: Após simular a entrada do maior superior no batalhão, o sargento deverá realizar o comando juntamente com o"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Oficial da Guarda (aplicador)."
+      }
+    ]
+  },
+  {
+    "tipo": "texto",
+    "texto": "Além de atentar para a necessidade de ordenar o 'sentido' na recepção, é"
+  },
+  {
+    "tipo": "texto",
+    "texto": "fundamental manter vigilância constante, instruindo e intervindo prontamente diante"
+  },
+  {
+    "tipo": "texto",
+    "texto": "de casos de mau comportamento ou erros de alistamento."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Portanto, sempre tenha proatividade, atenção e cuidado ao assumir o posto"
+  },
+  {
+    "tipo": "texto",
+    "texto": "de Cabo da Guarda, pois você é o responsável direto pela recepção."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Alguma dúvida?"
+  },
+  {
+    "tipo": "spoiler",
+    "texto": "APROVAÇÃO: <span class=\"seta\"><i class=\"fas fa-bolt\"></i></span>",
+    "conteudo": [
+      {
+        "tipo": "texto",
+        "texto": "Parabéns, você concluiu o Curso de Formação de Sargentos!"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Agora está capacitado a prosseguir seu trabalho com excelência na instituição."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Acrescente `[CFS]` em sua missão ou altere para `[CFS/CAC]`, caso já tenha concluído esse curso."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Aguarde um momento, irei realizar a postagem do treinamento."
+      }
+    ]
+  },
+  {
+    "tipo": "spoiler",
+    "texto": "REPROVAÇÃO: <span class=\"seta\"><i class=\"fas fa-bolt\"></i></span>",
+    "conteudo": [
+      {
+        "tipo": "texto",
+        "texto": "Infelizmente, você foi reprovado(a). Mesmo assim, confio no seu potencial!"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Retorne às atividades e, em breve, um treinador aplicará o curso novamente."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "➜ Se reprovado poste somente no fórum."
+      }
+    ]
+  },
+  {
+    "tipo": "postagem",
+    "links": [
+      {
+        "texto": "Formulário de postagem",
+        "url": "https://www.policiarcc.com/h397-tre-relatoriodepostagem",
+        "icone": "fas fa-pencil-alt"
+      },
+      {
+        "texto": "Verificar postagem",
+        "url": "https://docs.google.com/spreadsheets/d/170_29UlNLgWjdQ9ptCjL6HCPHjjqvVtGNuFq-YOjzmg/edit",
+        "icone": "fas fa-check-circle"
+      },
+      {
+        "texto": "RCC System",
+        "url": "https://system.policercc.com.br/companhias/treinadores",
+        "icone": "fas fa-laptop"
+      }
+    ]
+  }
+]

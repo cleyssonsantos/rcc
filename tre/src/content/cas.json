@@ -1,0 +1,642 @@
+[
+  {
+    "tipo": "instrucoes",
+    "texto": "\n          <p>O <strong>Curso de Aprimoramento de Soldados</strong> pode ser aplicado, unicamente, para soldados que concluíram com êxito o Curso de Formação de Soldados, aplicada pela companhia dos Instrutores de Treinamento. Confira abaixo as <strong>orientações iniciais</strong> do curso:</p>\n          <ul>\n            <li>Antes de iniciar, verifique no <a href=\"https://system.policercc.com.br/\" class=\"bot-link\" target=\"_blank\">RCCSystem</a> se o soldado é ativo;</li>\n            <li>Não é permitido pular qualquer parte do script, bem como enviar ao aluno as respostas do teste teórico.</li>\n            <li>Tenha paciência e explique da melhor forma;</li>\n            <li>Caso o(a) aluno(a) caia durante o curso, selecione o resultado <strong>“Caiu”</strong> e informe o link de comprovação na etapa <strong>Resultados</strong> desta Central TRE.1. Para aplicações em que todos os alunos caíram, a duração mínima é de <strong>2 (dois) minutos</strong>. Em caso de reprovação, selecione <strong>“Reprovado”</strong>. Conclua o registro na etapa <strong>Finalização</strong>; alunos que caíram ou foram reprovados não devem ser registrados no System;</li>\n            <li>Visando a melhor aplicação e prevenção de ilicitudes, é obrigatória a leitura do <a href=\"https://www.policiarcc.com/t39256-tre-regimento-interno\" class=\"bot-link\" target=\"_blank\" rel=\"noopener noreferrer\">Regimento Interno</a> e do <a href=\"https://www.policiarcc.com/t39282-tre-codigo-penal-interno\" class=\"bot-link\" target=\"_blank\" rel=\"noopener noreferrer\">Código Penal Interno</a>;</li>\n            <li>Caso observe algum erro que precisa ser corrigido no script, <a href=\"https://www.policiarcc.com/t32537-tre-correcoes-de-documentos-scripts\" class=\"bot-link\" target=\"_blank\">clique aqui</a>.</li>\n            <li>Este curso poderá ser ministrado no <strong>Centro de Instruções, no Corredor Principal ou no Corredor dos Treinadores</strong>, em <u>casos de aplicações individuais</u>. Em situações de <u>aplicações coletivas</u> — isto é, com a presença de dois ou mais soldados —, é obrigatório realizar o curso em uma das <strong>salas de treino ou nos cubículos do Batalhão Auxiliar</strong>.</li>\n          </ul>\n        "
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "titulo",
+    "texto": "INTRODUÇÃO"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Saudações, militar. Sou o treinador responsável em lhe aplicar essa aula."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Mantenha-se atento e anote o que achar necessário."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Caso tenha dúvidas, acene e aguarde. Entendido, soldado?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ Aguarde pela confirmação."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "A hierarquia da RCC é organizada de duas formas distintas:"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Temos o Corpo Militar (CM), que possui patentes,"
+  },
+  {
+    "tipo": "texto",
+    "texto": "e o Corpo Executivo (CE), que possui cargos."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Ambas as hierarquias se subdividem em dois grupos: Praças e Oficiais."
+  },
+  {
+    "tipo": "texto",
+    "texto": "As patentes militares do Corpo de Praças são:"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Soldado, cabo, sargento, subtenente e aspirante a oficial."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Sendo assim, você, como soldado, pertence ao grupo de Praças do CM."
+  },
+  {
+    "tipo": "texto",
+    "texto": "As patentes militares do Corpo de Oficiais são:"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Tenente, capitão, coronel, general, marechal,"
+  },
+  {
+    "tipo": "texto",
+    "texto": "comandante e comandante-geral."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Os executivos possuem cargos equivalentes às patentes militares."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Você consegue identificar a equivalência deles no batalhão"
+  },
+  {
+    "tipo": "texto",
+    "texto": "através da cor interna do terno (homens) ou externa (mulheres)."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Ao chegar na patente de comandante ou cargo de VIP,"
+  },
+  {
+    "tipo": "texto",
+    "texto": "o policial terá direito ao uso do fardamento livre."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Alguma dúvida, soldado?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ Aguarde pela confirmação."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ ATENÇÃO: Caso haja mais de um soldado, passe o conteúdo no spoiler abaixo."
+  },
+  {
+    "tipo": "spoiler",
+    "texto": "CASO HAJA MAIS DE UM SOLDADO: <span class=\"seta\"><i class=\"fas fa-bolt\"></i></span>",
+    "conteudo": [
+      {
+        "tipo": "texto",
+        "texto": "Antes de iniciarmos o teste teórico, ressalto a obrigatoriedade"
+      },
+      {
+        "tipo": "texto",
+        "texto": "em enviarem suas respostas por sussurro. Caso não façam,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "será considerado erro na questão."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Todos sabem como sussurrar?"
+      },
+      {
+        "tipo": "descricao",
+        "texto": "➜ Em caso de resposta negativa por algum aluno, ensine-o através da orientação abaixo."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Primeiramente, clique em meu personagem."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Agora, selecione a opção “Sussurro” e diga “Teste, senhor(a)”."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "➜ Se não tiver dado certo dessa forma, ensine-o de outra maneira através da orientação abaixo."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Clique novamente em meu personagem."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Em seguida digite “Sussurrar” e dê espaço. Após aparecer meu nick, diga “Teste, senhor(a)”."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "➜ Auxilie os soldados até que consigam."
+      }
+    ]
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "titulo",
+    "texto": "TESTE TEÓRICO"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ As respostas podem ser diferentes das disponibilizadas aqui. Portanto, interprete-as para identificar se está correto."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ Caso algum soldado erre 2 (duas) questões, reprove-o após o segundo erro."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ Caso algum soldado erre somente 1 (uma) questão, resultando assim em sua aprovação, corrija-o ao fim do teste."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Agora, irei fazer algumas perguntas relacionadas à aula."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Caso erre duas questões, você será reprovado. Entendido?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ Aguarde pela confirmação."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "1. As patentes do Corpo Militar e os cargos do Corpo Executivo"
+  },
+  {
+    "tipo": "texto",
+    "texto": "se subdividem em dois grupos. Quais são eles?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "R: Praças e oficiais."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "2. Cite, em ordem crescente, as patentes do Corpo Militar."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "R: Soldado, cabo, sargento, subtenente, aspirante a oficial, tenente,"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "capitão, coronel, general, marechal, comandante e comandante-geral."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "3. O Corpo Executivo possui cargos em vez de patentes."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Como você consegue identificar a equivalência correspondente?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "R: Através da cor interna do terno para homens ou externa para mulheres."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "4. A partir de qual patente ou cargo é possível usar o fardamento livre?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "R: Patente de Comandante ou cargo de VIP."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "titulo",
+    "texto": "TESTE PRÁTICO"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Excelente! Você conhece os comandos apresente-se e dispensado?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ Se houver resposta negativa ou parcial (só conhece um dos comandos), repasse o conteúdo do spoiler abaixo."
+  },
+  {
+    "tipo": "spoiler",
+    "texto": "CASO ALGUM SOLDADO NÃO CONHEÇA OS COMANDOS: <span class=\"seta\"><i class=\"fas fa-bolt\"></i></span>",
+    "conteudo": [
+      {
+        "tipo": "descricao",
+        "texto": "➜ É um direito do treinador optar entre usar a explicação abaixo ou explicar os comandos com suas próprias palavras."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Sendo assim, ensinarei os comandos de \"apresente-se\" e \"dispensado\":"
+      },
+      {
+        "tipo": "texto",
+        "texto": "O comando de \"apresente-se\" é utilizado para oficializar promoções,"
+      },
+      {
+        "tipo": "texto",
+        "texto": "rebaixamentos ou qualquer outra mudança que possa causar um"
+      },
+      {
+        "tipo": "texto",
+        "texto": "impacto significante na carreira de um policial da RCC."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Ele é sempre atribuído durante um comando de sentido, e é sempre"
+      },
+      {
+        "tipo": "texto",
+        "texto": "direcionado por um superior a um subalterno."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Quando você for ordenado a se apresentar, siga os seguintes passos:"
+      },
+      {
+        "tipo": "texto",
+        "texto": "1. Após estar em posição de Sentido, ande até a frente de seu superior;"
+      },
+      {
+        "tipo": "texto",
+        "texto": "2. Acene e aguarde seu superior acenar de volta;"
+      },
+      {
+        "tipo": "texto",
+        "texto": "3. Então, diga:"
+      },
+      {
+        "tipo": "texto",
+        "texto": "\"Senhor(a), [sua patente] [seu nick] apresentando-se, senhor!\";"
+      },
+      {
+        "tipo": "texto",
+        "texto": "No seu caso, seria:"
+      },
+      {
+        "tipo": "descricao",
+        "texto": "➜ Envie a mensagem de apresente-se contendo a patente e nick do soldado que está treinando."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Alguma dúvida sobre o comando de apresente-se?"
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Dispensado:"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Após se apresentar ao seu superior, ele te dispensará dizendo"
+      },
+      {
+        "tipo": "texto",
+        "texto": "\"Dispensado\". Então, siga os próximos passos:"
+      },
+      {
+        "tipo": "texto",
+        "texto": "1. Acene e espere seu superior acenar;"
+      },
+      {
+        "tipo": "texto",
+        "texto": "2. Retorne ao lugar em que estava antes de se apresentar e"
+      },
+      {
+        "tipo": "texto",
+        "texto": "permaneça no comando de sentido;"
+      },
+      {
+        "tipo": "texto",
+        "texto": "3. Aguarde o \"à vontade\"."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Alguma dúvida, soldado?"
+      },
+      {
+        "tipo": "descricao",
+        "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Agora, iremos praticar esses dois comandos e você possui 3 (três) chances"
+      },
+      {
+        "tipo": "texto",
+        "texto": "para executar o comando de forma correta. Podemos iniciar?"
+      },
+      {
+        "tipo": "descricao",
+        "texto": "➜ Após a confirmação, aplique os comandos e, caso algum soldado venha a errar, corrija-o no que errou e forneça outra tentativa. Se após 3 (três) tentativas o aluno persistir no erro, você pode reprová-lo e orientar que procure outro treinador ou prosseguir com as tentativas."
+      }
+    ]
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ Se houver resposta positiva, repasse o conteúdo do spoiler abaixo."
+  },
+  {
+    "tipo": "spoiler",
+    "texto": "CASO O SOLDADO CONHEÇA OS COMANDOS: <span class=\"seta\"><i class=\"fas fa-bolt\"></i></span>",
+    "conteudo": [
+      {
+        "tipo": "texto",
+        "texto": "Agora, iremos praticar esses dois comandos e você possui 3 (três) chances"
+      },
+      {
+        "tipo": "texto",
+        "texto": "para executar o comando de forma correta. Podemos iniciar?"
+      },
+      {
+        "tipo": "descricao",
+        "texto": "➜ Após as confirmações, aplique os comandos e, caso o soldado venha a errar, corrija-o no que errou e forneça outra tentativa. Se após 3 (três) tentativas o aluno persistir no erro, você pode reprová-lo e orientar que procure outro treinador ou prosseguir com as tentativas."
+      }
+    ]
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "titulo",
+    "texto": "FINALIZAÇÃO"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Como soldado, sua principal função na base será atuar na recepção."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Seu objetivo é alistar civis guiando-se por: farda, missão e grupo."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "A movimentação na recepção também é muito importante:"
+  },
+  {
+    "tipo": "texto",
+    "texto": "você sempre deverá andar a um quadrado de distância das cadeiras."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Trate bem os civis e mantenha uma ortografia impecável,"
+  },
+  {
+    "tipo": "texto",
+    "texto": "sem erros ou abreviações."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Atente-se aos fardamentos, evitando erros comuns como:"
+  },
+  {
+    "tipo": "texto",
+    "texto": "cores irreais, acessórios em civis ou balões de fala coloridos."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Confira sempre as costas do recruta para certificar-se de que"
+  },
+  {
+    "tipo": "texto",
+    "texto": "ele não está portando números na farda."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Evite ficar inativo (Zzz) em qualquer função do batalhão,"
+  },
+  {
+    "tipo": "texto",
+    "texto": "pois isso pode lhe causar punições e consequentemente"
+  },
+  {
+    "tipo": "texto",
+    "texto": "prejudicar a sua promoção."
+  },
+  {
+    "tipo": "texto",
+    "texto": "Para evitar a inatividade, envie balões de fala regularmente"
+  },
+  {
+    "tipo": "texto",
+    "texto": "ou clique do lado de fora, no saguão do batalhão."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Caso precise se ausentar ou se retirar, você deverá solicitar autorização"
+  },
+  {
+    "tipo": "texto",
+    "texto": "ao Cabo da Guarda (ele é o policial que utiliza o balão de fala vermelho)"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Por fim, responda aos seus superiores com respeito,"
+  },
+  {
+    "tipo": "texto",
+    "texto": "sempre utilizando o pronome adequado."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "texto",
+    "texto": "Alguma dúvida em relação ao conteúdo explicado, soldado?"
+  },
+  {
+    "tipo": "descricao",
+    "texto": "➜ Aguarde pela confirmação."
+  },
+  {
+    "tipo": "descricao",
+    "texto": "<span style='color: #f8f8ff; font-size: 0px;'>.</span>"
+  },
+  {
+    "tipo": "spoiler",
+    "texto": "APROVAÇÃO: <span class=\"seta\"><i class=\"fas fa-bolt\"></i></span>",
+    "conteudo": [
+      {
+        "tipo": "texto",
+        "texto": "Parabéns, você foi aprovado(a) no Curso de Aprimoramento de Soldados!"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Altere sua missão acrescentando \"[CAS]\" ao final."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Agora você deverá realizar a sua Supervisão com um policial de estrela verde."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Aguarde um momento, irei realizar a postagem do treinamento."
+      },
+      {
+        "tipo": "descricao",
+        "texto": "➜ Caso esteja no Centro de Instruções, digite :postarcas e, em seguida, clique no militar que precisa ter a aula postada. A postagem será feita automaticamente."
+      },
+      {
+        "tipo": "postagem",
+        "links": [
+          {
+            "texto": "Postar no fórum",
+            "url": "https://www.policiarcc.com/h397-#post-tre1",
+            "icone": "fas fa-pencil-alt"
+          },
+          {
+            "texto": "RCCSystem",
+            "url": "https://system.policercc.com.br/companhias/treinadores",
+            "icone": "fas fa-laptop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tipo": "spoiler",
+    "texto": "REPROVAÇÃO: <span class=\"seta\"><i class=\"fas fa-bolt\"></i></span>",
+    "conteudo": [
+      {
+        "tipo": "texto",
+        "texto": "Infelizmente, você foi reprovado(a). Mesmo assim, confio no seu potencial!"
+      },
+      {
+        "tipo": "texto",
+        "texto": "Retorne às atividades e, em breve, um treinador aplicará o curso novamente."
+      },
+      {
+        "tipo": "postagem",
+        "links": [
+          {
+            "texto": "Postar no fórum",
+            "url": "https://www.policiarcc.com/h397-#post-tre1",
+            "icone": "fas fa-pencil-alt"
+          },
+          {
+            "texto": "Central de postagens",
+            "url": "https://www.policiarcc.com/t31260-tre-1-central-de-postagens",
+            "icone": "fas fa-check-circle"
+          }
+        ]
+      }
+    ]
+  }
+]

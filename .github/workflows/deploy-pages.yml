@@ -1,0 +1,88 @@
+# Publica as centrais no GitHub Pages (um site só por repositório, cada projeto numa subpasta):
+#   https://cleyssonsantos.github.io/rcc/cfo/cfo-app.js  (+ cfo-app.css e assets/)  ← fórum do CFO
+#   https://cleyssonsantos.github.io/rcc/cfo/demo/       ← demonstração do CFO sem login
+#   https://cleyssonsantos.github.io/rcc/tre/tre-app.js  (+ tre-app.css e assets/)  ← fórum da TRE.1
+#   https://cleyssonsantos.github.io/rcc/tre/demo/       ← demonstração da TRE.1 sem login
+# Os HTMLs colados no Forumeiros (cfo/forum/… e tre/forum/…) apontam para esses arquivos.
+# Como o site é publicado inteiro a cada vez, qualquer push recompila os dois projetos.
+name: Deploy das centrais (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cfo/**'
+      - 'tre/**'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            cfo/package-lock.json
+            tre/package-lock.json
+
+      - name: CFO · instalar, testar e compilar
+        working-directory: cfo
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build
+          # Demonstração (sem login, envios interceptados) em /rcc/cfo/demo/.
+          # Para tirar a demo do ar: apagar a linha abaixo e a do "cp ... dist-demo" em "Montar site".
+          npm run build:demo
+
+      - name: TRE.1 · instalar, testar e compilar
+        working-directory: tre
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build
+          # Demonstração (sem login, envios interceptados) em /rcc/tre/demo/.
+          # Para tirar a demo do ar: apagar a linha abaixo e a do "cp ... tre/dist-demo" em "Montar site".
+          npm run build:demo
+
+      - name: Montar site
+        run: |
+          mkdir -p _site/cfo _site/tre
+          cp -r cfo/dist/. _site/cfo/
+          rm -f _site/cfo/index.html
+          mkdir -p _site/cfo/demo && cp -r cfo/dist-demo/. _site/cfo/demo/
+          cp -r tre/dist/. _site/tre/
+          rm -f _site/tre/index.html
+          mkdir -p _site/tre/demo && cp -r tre/dist-demo/. _site/tre/demo/
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

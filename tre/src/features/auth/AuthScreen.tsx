@@ -1,0 +1,87 @@
+import { RefreshCw, ScanFace, ShieldAlert, ShieldCheck, TriangleAlert } from 'lucide-react';
+import type { AuthStatus } from '../../hooks/useAuth';
+import { APP } from '../../config';
+import { cn } from '../../lib/cn';
+import { BrandLockup } from '../../components/BrandLockup';
+
+const COPY: Record<AuthStatus, { title: string; detail: string }> = {
+  identifying: { title: 'Identificando treinador', detail: 'Conectando com a sua sessão do fórum' },
+  success: { title: 'Acesso liberado', detail: 'Preparando a sua central' },
+  denied_nologin: { title: 'Acesso negado', detail: 'Falha na identificação' },
+  session_ended: { title: 'Sessão encerrada', detail: 'Sua sessão do fórum mudou' },
+};
+
+const REASON: Partial<Record<AuthStatus, string>> = {
+  denied_nologin: 'Não foi possível identificar o usuário logado. Entre no fórum com a sua conta para usar a Central TRE.1; os registros saem no seu nick.',
+  session_ended: 'Você saiu do fórum ou entrou com outra conta. Recarregue a página para entrar novamente.',
+};
+
+export function AuthScreen({ status }: { status: AuthStatus }) {
+  const denied = status === 'denied_nologin' || status === 'session_ended';
+  const copy = COPY[status];
+
+  return (
+    <div className="military-grid relative flex min-h-screen items-center justify-center overflow-hidden bg-carbon-950 p-6 text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_40%,rgba(168,20,28,0.38),transparent_70%)]" />
+      <div className="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full bg-brand-500/10 blur-3xl" />
+
+      <div className="relative w-full max-w-md animate-fade-up">
+        <div className="mb-8 flex justify-center">
+          <BrandLockup />
+        </div>
+
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-carbon-900/80 p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl">
+          {!denied && <div className="pointer-events-none absolute inset-x-0 h-px animate-scan bg-gradient-to-r from-transparent via-brand-400 to-transparent shadow-[0_0_14px_#dc3f44]" />}
+
+          <div className="flex flex-col items-center text-center">
+            <div
+              className={cn(
+                'relative mb-6 grid size-20 place-items-center rounded-full border-2',
+                status === 'identifying' && 'border-brand-500/40 text-brand-400',
+                status === 'success' && 'border-emerald-400/50 bg-emerald-400/10 text-emerald-400',
+                denied && 'border-red-500/40 bg-red-500/10 text-red-400',
+              )}
+            >
+              {status === 'identifying' && (
+                <>
+                  <span className="absolute inset-0 animate-ping rounded-full border border-brand-500/30" />
+                  <ScanFace className="size-9 animate-pulse" />
+                </>
+              )}
+              {status === 'success' && <ShieldCheck className="size-10" />}
+              {denied && <ShieldAlert className="size-10" />}
+            </div>
+
+            <h1 className="font-display text-2xl font-semibold tracking-[0.12em] uppercase">{copy.title}</h1>
+            <p className="mt-2 text-[11px] font-semibold tracking-[0.2em] text-brand-300/80 uppercase">{copy.detail}</p>
+
+            {denied && (
+              <div className="mt-6 w-full rounded-2xl border border-red-500/25 bg-red-950/30 p-4 text-left">
+                <div className="mb-1.5 flex items-center gap-2 text-xs font-bold tracking-wider text-red-300 uppercase">
+                  <TriangleAlert className="size-4" /> Motivo do bloqueio
+                </div>
+                <p className="text-sm leading-relaxed text-red-100/80">{REASON[status]}</p>
+                {status === 'session_ended' ? (
+                  <button
+                    onClick={() => window.location.reload()}
+                    className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 text-sm font-semibold text-white transition hover:bg-brand-700"
+                  >
+                    <RefreshCw className="size-4" /> Recarregar
+                  </button>
+                ) : (
+                  <a href="/login" className="mt-4 flex h-11 w-full items-center justify-center rounded-xl bg-brand-600 text-sm font-semibold text-white transition hover:bg-brand-700">
+                    Entrar no Fórum
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <p className="mt-6 text-center text-[11px] text-white/30">
+          {APP.short} · {APP.name} · v{APP.version} · Desenvolvido por {APP.author}
+        </p>
+      </div>
+    </div>
+  );
+}

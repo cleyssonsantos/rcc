@@ -60,8 +60,11 @@ Navegador do professor (logado no fórum)
 
 ### Como uma atualização chega aos professores
 1. O dev faz push na branch `main` com mudanças em `cfo/**`.
-2. O GitHub Action `.github/workflows/deploy-cfo.yml` roda: `npm ci`,
+2. O GitHub Action `.github/workflows/deploy-pages.yml` roda: `npm ci`,
    typecheck, testes e build. Se algo falhar, **nada é publicado**.
+   O mesmo workflow também publica a Central TRE.1 (`tre/`, em `/rcc/tre/`),
+   porque o GitHub Pages é um site só por repositório: um erro de build na TRE
+   também segura a publicação do CFO (e vice-versa).
 3. O conteúdo de `cfo/dist/` é publicado no GitHub Pages, em `/rcc/cfo/`.
 4. Em até ~10 minutos (cache do GitHub Pages), quem abrir a central recebe a
    versão nova. Ninguém precisa mexer no fórum.
@@ -99,7 +102,7 @@ fórum usa.
 - O histórico, o ranking, o Manual e a Consulta continuam **reais** (lidos ao vivo
   das planilhas e do Firebase). Quem tiver o link vê esse conteúdo.
 
-**Como tirar a demo do ar:** no `.github/workflows/deploy-cfo.yml`, apague a
+**Como tirar a demo do ar:** no `.github/workflows/deploy-pages.yml`, apague a
 linha `npm run build:demo` e a linha do `cp ... dist-demo`, e faça push.
 
 ---
@@ -475,7 +478,7 @@ cache de sessão para as planilhas.
 | Consulta de Aulas | `src/features/students/` |
 | Rotas (`#classes`, `#report`, `#consulta/<nick>`...) | `src/nav.ts`, `src/hooks/useHashRoute.ts` |
 | Página para colar no Forumeiros | `forum/central-aplicacao.html` |
-| Publicação no GitHub Pages | `../.github/workflows/deploy-cfo.yml` |
+| Publicação no GitHub Pages | `../.github/workflows/deploy-pages.yml` |
 | Código antigo (referência até a virada) | `legacy/` |
 
 ### Rotas
