@@ -1,0 +1,135 @@
+<br />
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CFO | Consulta de Aulas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@1,700&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cfo-system.pages.dev/styles.min.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Centro de Formação de Oficiais">
+          <img
+            class="brand-mark"
+            src="https://i.imgur.com/7Q1KoaM.png"
+            alt="Brasão do Centro de Formação de Oficiais"
+          />
+          <span class="brand-copy">
+            <span class="brand-line">
+              <span class="brand-word">CENTRO</span>
+              <span class="brand-link">de</span>
+              <span class="brand-word">FORMAÇÃO</span>
+            </span>
+            <span class="brand-line brand-line-bottom">
+              <span class="brand-link">de</span>
+              <span class="brand-display">OFICIAIS</span>
+            </span>
+          </span>
+        </a>
+
+        <nav class="nav-actions" aria-label="Navegação principal">
+          <span class="nav-chip active">Consulta de Aulas</span>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <span class="nav-chip muted">CFO Database</span>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+          <span aria-hidden="true">☾</span>
+        </button>
+
+        <div class="profile-card" aria-label="Usuário atual">
+          <span class="profile-copy">
+            <strong id="profile-username">Visitante</strong>
+            <small>MEMBRO</small>
+          </span>
+          <img
+            id="profile-avatar"
+            class="profile-avatar"
+            src="https://www.habbo.com.br/habbo-imaging/avatarimage?user=Visitante&direction=3&head_direction=3&gesture=sml&size=m&headonly=1"
+            alt="Avatar do usuário logado"
+          />
+        </div>
+      </header>
+
+      <div id="page-loading" class="page-loading" role="status" aria-live="polite">
+        <span class="loading-spinner" aria-hidden="true"></span>
+        <strong>Carregando usuário...</strong>
+      </div>
+
+      <main class="app-card">
+        <section class="workspace">
+          <aside class="search-panel" aria-labelledby="search-title">
+            <div class="panel-heading">
+              <span class="panel-kicker">Pesquisa</span>
+              <h2 id="search-title">Policial</h2>
+            </div>
+
+            <form id="search-form" class="search-form">
+              <label class="search-label" for="student-input">Nick do aluno</label>
+              <div class="search-control">
+                <input id="student-input" name="student" type="text" autocomplete="off" placeholder="Ex: ,Raity" />
+                <button type="submit">Pesquisar</button>
+              </div>
+            </form>
+
+            <div class="avatar-frame">
+              <img
+                id="student-avatar"
+                src="https://i.imgur.com/lt3EUPf.png"
+                alt="Avatar do policial pesquisado"
+              />
+            </div>
+
+          </aside>
+
+          <section class="results-panel" aria-labelledby="classes-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Histórico encontrado</p>
+                <h2 id="classes-title">Aulas</h2>
+              </div>
+              <span id="result-status" class="status-pill">Aguardando pesquisa</span>
+            </div>
+
+            <div id="classes-grid" class="classes-grid" aria-live="polite"></div>
+          </section>
+
+          <aside class="assessment-panel" aria-labelledby="assessment-title">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Módulo</p>
+                <h2 id="assessment-title">Avaliação</h2>
+              </div>
+            </div>
+
+            <div id="evaluations-list" class="evaluations-list" aria-live="polite"></div>
+
+            <div class="notice-card">
+              <strong>Atenção!</strong>
+              <p>Se a aula não aparecer aqui, consulte o backup.</p>
+              <a href="https://www.policiarcc.com/t36929-cfo-registro-de-aulas" target="_blank" rel="noreferrer"
+                >Acessar backup</a
+              >
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span>© 2026 DIREITOS RESERVADOS À SUBCOMPANHIA</span>
+        <span>DESENVOLVIDO POR <a href="https://wa.me/5541991524262" target="_blank" rel="noreferrer">Goufix</a></span>
+      </footer>
+    </div>
+
+    <script type="module" src="https://cfo-system.pages.dev/app.min.js"></script>
+  </body>
+</html>
