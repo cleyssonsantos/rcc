@@ -1,10 +1,12 @@
 # Publica as centrais no GitHub Pages (um site só por repositório, cada projeto numa subpasta):
 #   https://cleyssonsantos.github.io/rcc/cfo/cfo-app.js  (+ cfo-app.css e assets/)  ← fórum do CFO
 #   https://cleyssonsantos.github.io/rcc/cfo/demo/       ← demonstração do CFO sem login
+#   https://cleyssonsantos.github.io/rcc/cfo/ouvidoria/ouvidoria-app.js  (+ .css e assets/)  ← ouvidoria do CFO
+#   https://cleyssonsantos.github.io/rcc/cfo/ouvidoria/demo/             ← demonstração da ouvidoria
 #   https://cleyssonsantos.github.io/rcc/tre/tre-app.js  (+ tre-app.css e assets/)  ← fórum da TRE.1
 #   https://cleyssonsantos.github.io/rcc/tre/demo/       ← demonstração da TRE.1 sem login
-# Os HTMLs colados no Forumeiros (cfo/forum/… e tre/forum/…) apontam para esses arquivos.
-# Como o site é publicado inteiro a cada vez, qualquer push recompila os dois projetos.
+# Os HTMLs colados no Forumeiros (cfo/forum/…, cfo-ouvidoria/forum/… e tre/forum/…) apontam para esses arquivos.
+# Como o site é publicado inteiro a cada vez, qualquer push recompila todos os projetos.
 name: Deploy das centrais (GitHub Pages)
 
 on:
@@ -12,6 +14,7 @@ on:
     branches: [main]
     paths:
       - 'cfo/**'
+      - 'cfo-ouvidoria/**'
       - 'tre/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
@@ -37,6 +40,7 @@ jobs:
           cache: npm
           cache-dependency-path: |
             cfo/package-lock.json
+            cfo-ouvidoria/package-lock.json
             tre/package-lock.json
 
       - name: CFO · instalar, testar e compilar
@@ -48,6 +52,16 @@ jobs:
           npm run build
           # Demonstração (sem login, envios interceptados) em /rcc/cfo/demo/.
           # Para tirar a demo do ar: apagar a linha abaixo e a do "cp ... dist-demo" em "Montar site".
+          npm run build:demo
+
+      - name: Ouvidoria do CFO · instalar, testar e compilar
+        working-directory: cfo-ouvidoria
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build
+          # Demonstração (sem login, postagem interceptada) em /rcc/cfo/ouvidoria/demo/.
           npm run build:demo
 
       - name: TRE.1 · instalar, testar e compilar
@@ -67,6 +81,9 @@ jobs:
           cp -r cfo/dist/. _site/cfo/
           rm -f _site/cfo/index.html
           mkdir -p _site/cfo/demo && cp -r cfo/dist-demo/. _site/cfo/demo/
+          mkdir -p _site/cfo/ouvidoria && cp -r cfo-ouvidoria/dist/. _site/cfo/ouvidoria/
+          rm -f _site/cfo/ouvidoria/index.html
+          mkdir -p _site/cfo/ouvidoria/demo && cp -r cfo-ouvidoria/dist-demo/. _site/cfo/ouvidoria/demo/
           cp -r tre/dist/. _site/tre/
           rm -f _site/tre/index.html
           mkdir -p _site/tre/demo && cp -r tre/dist-demo/. _site/tre/demo/
