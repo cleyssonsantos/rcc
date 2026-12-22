@@ -5,7 +5,9 @@
 #   https://cleyssonsantos.github.io/rcc/cfo/ouvidoria/demo/             ← demonstração da ouvidoria
 #   https://cleyssonsantos.github.io/rcc/tre/tre-app.js  (+ tre-app.css e assets/)  ← fórum da TRE.1
 #   https://cleyssonsantos.github.io/rcc/tre/demo/       ← demonstração da TRE.1 sem login
-# Os HTMLs colados no Forumeiros (cfo/forum/…, cfo-ouvidoria/forum/… e tre/forum/…) apontam para esses arquivos.
+#   https://cleyssonsantos.github.io/rcc/tre/ouvidoria/tre-ouvidoria-app.js  (+ .css e assets/)  ← ouvidoria da TRE
+#   https://cleyssonsantos.github.io/rcc/tre/ouvidoria/demo/                 ← demonstração da ouvidoria da TRE
+# Os HTMLs colados no Forumeiros (cfo/forum/…, cfo-ouvidoria/forum/…, tre/forum/… e tre-ouvidoria/forum/…) apontam para esses arquivos.
 # Como o site é publicado inteiro a cada vez, qualquer push recompila todos os projetos.
 name: Deploy das centrais (GitHub Pages)
 
@@ -16,6 +18,7 @@ on:
       - 'cfo/**'
       - 'cfo-ouvidoria/**'
       - 'tre/**'
+      - 'tre-ouvidoria/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -42,6 +45,7 @@ jobs:
             cfo/package-lock.json
             cfo-ouvidoria/package-lock.json
             tre/package-lock.json
+            tre-ouvidoria/package-lock.json
 
       - name: CFO · instalar, testar e compilar
         working-directory: cfo
@@ -75,6 +79,16 @@ jobs:
           # Para tirar a demo do ar: apagar a linha abaixo e a do "cp ... tre/dist-demo" em "Montar site".
           npm run build:demo
 
+      - name: Ouvidoria da TRE · instalar, testar e compilar
+        working-directory: tre-ouvidoria
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build
+          # Demonstração (dados fictícios, envios interceptados) em /rcc/tre/ouvidoria/demo/.
+          npm run build:demo
+
       - name: Montar site
         run: |
           mkdir -p _site/cfo _site/tre
@@ -87,6 +101,9 @@ jobs:
           cp -r tre/dist/. _site/tre/
           rm -f _site/tre/index.html
           mkdir -p _site/tre/demo && cp -r tre/dist-demo/. _site/tre/demo/
+          mkdir -p _site/tre/ouvidoria && cp -r tre-ouvidoria/dist/. _site/tre/ouvidoria/
+          rm -f _site/tre/ouvidoria/index.html
+          mkdir -p _site/tre/ouvidoria/demo && cp -r tre-ouvidoria/dist-demo/. _site/tre/ouvidoria/demo/
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v6
